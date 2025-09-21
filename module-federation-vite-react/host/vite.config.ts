@@ -4,7 +4,10 @@ import { defineConfig } from 'vite';
 import { dependencies } from './package.json';
 
 export default defineConfig(() => ({
-  server: { fs: { allow: ['.', '../shared'] } },
+  server: {
+    fs: { allow: ['.', '../shared'] },
+  },
+
   build: {
     target: 'chrome89',
   },
@@ -19,13 +22,13 @@ export default defineConfig(() => ({
           entryGlobalName: 'remote',
           shareScope: 'default',
         },
-        // remoteAngular: {
-        //   type: 'module',
-        //   name: 'remoteAngular',
-        //   entry: 'http://localhost:5174/remoteEntry.js',
-        //   entryGlobalName: 'remoteAngular',
-        //   shareScope: 'default',
-        // },
+        remoteAngular: {
+          type: 'module',
+          name: 'remoteAngular',
+          entry: 'http://localhost:5174/remoteEntry.js',
+          entryGlobalName: 'remoteAngular',
+          shareScope: 'default',
+        },
       },
       exposes: {},
       filename: 'remoteEntry.js',

@@ -8,10 +8,7 @@ const Remote = lazy(
   async () => import('remote/remote-app')
 );
 
-// const RemoteAngular = lazy(
-//   // @ts-ignore
-//   async () => import('remoteAngular/remote-app')
-// );
+import AngularWrapper from './components/AngularWrapper';
 
 export default () => {
   useEffect(() => {
@@ -47,7 +44,7 @@ export default () => {
 
       <Suspense fallback='loading...'>
         <Remote />
-        {/* <RemoteAngular /> */}
+        <AngularWrapper />
       </Suspense>
     </>
   );
